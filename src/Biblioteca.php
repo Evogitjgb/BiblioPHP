@@ -8,6 +8,7 @@
         private Repositorio $libros;
         private Repositorio $socios;
         private Repositorio $prestamos;
+        public const MAX_PRESTAMOS = 3;
 
         public function __construct(Repositorio $libros, Repositorio $socios, Repositorio $prestamos)
         {
@@ -18,14 +19,16 @@
 
         public function prestar(int $libroId, int $socioId) : Prestamo {
             $libro = $this->libros->buscar($libroId);
-            $this->socios->buscar($socioId); // Lanza NoEncontradoException si el socio no existe
+            $socio = $this->socios->buscar($socioId); // Lanza NoEncontradoException si el socio no existe
 
+            if ($this->contarPrestamosActivos($socioId) >= self::MAX_PRESTAMOS) {
+                throw new LimitePrestamosException("{$socio->getNombre()} ya ha alcanzado el maximo de prestamos simultaneos (" . self::MAX_PRESTAMOS . ")");
+            }
             $libro->marcarPrestado(); // Lanza NodisponibleException si ya está prestado
             $this->libros->guardar($libro);
 
             $prestamo = new Prestamo($libroId, $socioId);
             $this->prestamos->guardar($prestamo);
-
             return $prestamo;
         }
 
@@ -41,6 +44,16 @@
         public function prestamosActivos(): array {
             return array_values(array_filter($this->prestamos->todos(), fn(Prestamo $p) => $p->estaActivo()));
         }
+    
+        public function contarPrestamosActivos(int $socioId): int {
+            $total = 0;
+            foreach ($this->prestamosActivos() as $prestamo) {
+                if($prestamo->getSocioId() === $socioId);
+                $total++;
+            }
+            return $total;
+        }
+
 
         public function eliminarSocio(int $socioId): void {
             foreach ($this->prestamosActivos() as $prestamo) {

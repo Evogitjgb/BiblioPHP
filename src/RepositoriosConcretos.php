@@ -7,6 +7,10 @@
             return Libro::fromArray($datos);
         }
         public function buscarPorTexto(string $texto): array {
+            $texto = trim($texto)  ;
+            if ($texto === "") {
+                return $this->todos();
+            }
             $resultados = [];
             foreach ($this->todos() as $libro) {
                 if (mb_stripos($libro->getTitulo(), $texto) !== false || mb_stripos($libro->getAutor(), $texto) !== false ) {

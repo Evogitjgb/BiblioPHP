@@ -10,4 +10,6 @@
 
     // Se lanza cuando se intenta prestar un libro que ya está prestado
     class NoDisponibleExeception extends BibliotecaException {}
+
+    class LimitePrestamosException extends BibliotecaException {}
 ?>

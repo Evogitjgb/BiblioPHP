@@ -46,7 +46,7 @@
 
 <h2>Préstamos activos (<?= count($activos) ?>)</h2>
 <table>
-    <tr><th>Id</th><th>Lbro</th><th>Socio</th><th>Fecha</th><th></th></tr>
+    <tr><th>Id</th><th>Libro</th><th>Socio</th><th>Fecha</th><th></th></tr>
     <?php foreach ($activos as $prestamo): ?>
         <tr>
             <td><?= $prestamo->getId() ?></td>

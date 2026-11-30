@@ -12,5 +12,26 @@
         "autor": "J.R.R. Tolkien",
         "anio": 1954,
         "disponible": false
+    },
+    {
+        "id": 4,
+        "titulo": "El Hobbit",
+        "autor": "J.R.R. Tolkien",
+        "anio": 1937,
+        "disponible": false
+    },
+    {
+        "id": 5,
+        "titulo": "Don Quijote de la Mancha",
+        "autor": "Miguel de Cervantes",
+        "anio": 1605,
+        "disponible": true
+    },
+    {
+        "id": 6,
+        "titulo": "Romancero gitano",
+        "autor": "Federico García Lorca",
+        "anio": 1928,
+        "disponible": true
     }
 ]
