@@ -1,0 +1,16 @@
+[
+    {
+        "id": 2,
+        "titulo": "Cien años de Soledad",
+        "autor": "Gabriel García Márquez",
+        "anio": 1967,
+        "disponible": true
+    },
+    {
+        "id": 3,
+        "titulo": "El señor de los anillos",
+        "autor": "J.R.R. Tolkien",
+        "anio": 1954,
+        "disponible": false
+    }
+]

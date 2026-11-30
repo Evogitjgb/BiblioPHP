@@ -1,0 +1,9 @@
+body { font-family: system-ui, sans-serif; max-width: 900px; margin: 0 auto; padding: 1rem; }
+nav { display: flex; gap: 1rem; padding: .5rem 0; border-bottom: 1px solid #ccc; }
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+th, td { border: 1px solid #ccc; padding: .4rem; text-align: left; }
+form.alta { display: grid; gap: .5rem; max-width: 400px; margin: 1rem 0; }
+.ok { background: #e6f4ea; padding: .5rem; }
+.error { background: #fde8e8; padding: .5rem; }
+.disponible { color: green; }
+.prestado { color: #b00; }

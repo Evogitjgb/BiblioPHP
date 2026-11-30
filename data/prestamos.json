@@ -1,0 +1,9 @@
+[
+    {
+        "id": 1,
+        "libroId": 3,
+        "socioId": 1,
+        "fechaPrestamo": "30-11-2026",
+        "fechaDevolucion": null
+    }
+]
