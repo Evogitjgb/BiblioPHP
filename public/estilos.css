@@ -7,3 +7,7 @@ form.alta { display: grid; gap: .5rem; max-width: 400px; margin: 1rem 0; }
 .error { background: #fde8e8; padding: .5rem; }
 .disponible { color: green; }
 .prestado { color: #b00; }
+tr.vencido td {
+    background-color: #ffcccc;
+    color: #990000;
+}

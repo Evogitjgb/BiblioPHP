@@ -6,6 +6,7 @@
         private int $socioId;
         private string $fechaPrestamo;
         private ?string $fechaDevolucion = null;
+        public const DIAS_PRESTAMO = 15;
 
         public function __construct(int $libroId, int $socioId, ?string $fechaPrestamo = null){
             $this->libroId = $libroId;
@@ -26,12 +27,28 @@
             return $this->fechaPrestamo;
         }
 
-        public function getFechaDevolucion(): string {
+        public function getFechaLimite(): string {
+            $fechaInicio = new DateTime($this->getFechaPrestamo());
+            $fechaInicio->modify("+" .self::DIAS_PRESTAMO. " days");
+            return $fechaInicio->format("d-m-Y");
+        }
+
+        public function getFechaDevolucion(): ?string {
             return $this->fechaDevolucion;
         }
 
         public function estaActivo(): bool {
             return $this->fechaDevolucion === null;
+        }
+
+        public function estaVencido(): bool {
+            $fechaLimite = new DateTime($this->getFechaLimite());
+            $fechaActual = new DateTime();
+            if ($this->estaActivo() === true && $fechaActual > $fechaLimite) {
+                return true;
+            } else {
+                return false;
+            }
         }
 
         public function registrarDevolucion():void {
