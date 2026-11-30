@@ -6,6 +6,15 @@
         protected function crearEntidad(array $datos): Entidad {
             return Libro::fromArray($datos);
         }
+        public function buscarPorTexto(string $texto): array {
+            $resultados = [];
+            foreach ($this->todos() as $libro) {
+                if (mb_stripos($libro->getTitulo(), $texto) !== false || mb_stripos($libro->getAutor(), $texto) !== false ) {
+                    $resultados[] = $libro;
+                }
+            }
+            return $resultados;
+        }
     }
 
     class RepositorioPrestamos extends RepositorioJson {

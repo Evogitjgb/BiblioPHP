@@ -23,8 +23,12 @@
             $error = $e->getMessage();
         }
     }
-
-    $libros = $repoLibros->todos();
+    $busqueda = $_GET["q"] ?? "";
+    if ($busqueda === "") {
+        $libros = $repoLibros->todos();
+    } else {
+        $libros = $repoLibros->buscarPorTexto($busqueda);
+    }
     require __DIR__ . '/../vistas/cabecera.php';
 ?>
 <h2>Nuevo Libro</h2>
@@ -35,6 +39,19 @@
     <input type="text" name="anio" placeholder="Año" required>
     <button type="submit">Guardar</button>
 </form>
+
+<h2>Buscar Libro</h2>
+<form method="get">
+    <input type="text" name="q" value="<?= e($busqueda) ?>">
+    <button type="submit">Buscar</button>
+    <?php if($busqueda !== ""): ?>
+        <a href="index.php">Mostrar todos</a>
+    <?php endif; ?>
+</form>
+
+<?php if ($busqueda !== "" && count($libros) === 0): ?>
+    <p>No hay libros que coincidan con «<?= e($busqueda) ?>»</p>
+<?php endif; ?>
 
 <h2>Catálogo (<?= count($libros) ?>)</h2>
 <table>
